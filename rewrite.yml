@@ -1,0 +1,38 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: org.hobbiesofar.MPKNM
+displayName: Merge YAML snippet example
+recipeList:
+  - org.openrewrite.yaml.MergeYaml:
+      key: $.spec
+      yaml: |
+        lifecycleRule:
+          namedKey: bulgogi
+      objectIdentifyingProperty: lifecycleRule
+      filePattern: '**/sample.yml'
+      insertProperty: lifecycleRule
+      insertMode: Last
+      createNewKeys: true
+  - org.openrewrite.yaml.MergeYaml:
+      key: $.kind
+      yaml: |
+        lifecycleRule:
+          namedKey: trilogy
+          scaleUp : "0 10,22 * * *"
+      objectIdentifyingProperty: lifecycleRule
+      filePattern: '**/sample.yml'
+      insertProperty: lifecycleRule
+      insertMode: Last
+      createNewKeys: true
+  - org.openrewrite.yaml.MergeYaml:
+      key: $.helm.value.stage.prod
+      yaml: |
+        lifecycleRule:
+          namedKey: trilogy
+          scaleUp : "0 10,22 * * *"
+      objectIdentifyingProperty: lifecycleRule
+      filePattern: '**/sample.yml'
+      insertProperty: lifecycleRule
+      insertMode: Last
+      createNewKeys: true
+
